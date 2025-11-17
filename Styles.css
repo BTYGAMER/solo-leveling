@@ -1,0 +1,448 @@
+/* =========================================================
+   SOLO LEVELING UI — Anime Inspired System Visuals
+   File: style.css
+   =========================================================*/
+
+:root {
+    --bg: #04050d;
+    --bg-deep: #03040a;
+    --scanline: rgba(255,255,255,0.025);
+
+    --blue: #00eaff;
+    --blue-soft: rgba(0, 234, 255, 0.25);
+    --purple: #a070ff;
+    --purple-glow: rgba(160,112,255,0.55);
+
+    --danger: #ff5f7a;
+    --success: #6cff96;
+
+    --text-main: #e6faff;
+    --text-muted: #8696ab;
+
+    --border-glow: 0 0 14px rgba(0,229,255,0.65);
+    --radius: 18px;
+
+    --font-ui: "Rajdhani", sans-serif;
+}
+
+/* ---------------------------------------------------------
+   GLOBAL UI
+--------------------------------------------------------- */
+
+body {
+    background: radial-gradient(circle at top, #2c2060 0%, #090314 40%, #010207 100%);
+    font-family: var(--font-ui);
+    color: var(--text-main);
+    padding: 20px;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Scanline overlay */
+body.scanlines::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        to bottom,
+        var(--scanline) 0,
+        var(--scanline) 1px,
+        transparent 2px,
+        transparent 3px
+    );
+    opacity: 0.75;
+    z-index: 9999;
+}
+
+/* Ambient glowing background fog */
+#ambient-overlay {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 30% 20%, rgba(61,155,255,0.15), transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(135,90,255,0.12), transparent 55%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Layout Grid */
+.app {
+    display: grid;
+    grid-template-columns: 1.1fr 1.4fr;
+    gap: 22px;
+}
+
+@media (max-width: 900px) {
+    .app {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------------------------------------------------------
+   PANEL BASE
+--------------------------------------------------------- */
+
+.panel {
+    background: linear-gradient(135deg, rgba(8,12,24,0.92), rgba(4,7,18,0.95));
+    padding: 18px;
+    border-radius: var(--radius);
+    border: 1px solid var(--blue-soft);
+    box-shadow: 0 0 18px rgba(0,234,255,0.32);
+    position: relative;
+    overflow: hidden;
+}
+
+.panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at top left, rgba(0,229,255,0.15), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(135,90,255,0.15), transparent 55%);
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+/* Panel headers */
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.panel-title {
+    font-size: 0.9rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--blue);
+}
+
+.panel-subtitle {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--text-muted);
+}
+
+/* Floating animation */
+.floating {
+    animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+    100% { transform: translateY(0px); }
+}
+
+/* ---------------------------------------------------------
+   STATUS PANEL
+--------------------------------------------------------- */
+
+.status-body {
+    display: grid;
+    gap: 14px;
+}
+
+.status-frame {
+    border: 1px solid rgba(150,90,255,0.8);
+    background: radial-gradient(circle at top, rgba(150,90,255,0.17), transparent 60%);
+    padding: 14px;
+    border-radius: var(--radius);
+    box-shadow:
+        0 0 18px rgba(150,90,255,0.65),
+        0 0 28px rgba(150,90,255,0.25);
+}
+
+.status-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.status-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    opacity: 0.85;
+}
+
+.rank-pill {
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(0,0,0,0.4);
+    color: var(--success);
+}
+
+.status-main-row {
+    margin-top: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.level-big {
+    font-size: 3rem;
+    font-weight: 700;
+    text-shadow:
+        0 0 20px rgba(255,255,255,0.9),
+        0 0 40px rgba(150,90,255,0.9);
+}
+.level-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    opacity: 0.7;
+    margin-top: -4px;
+}
+
+.job-text {
+    text-align: right;
+}
+.job-main {
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+.job-sub {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+}
+
+/* XP Bar */
+.xp-bar-wrap {
+    background: rgba(0,0,0,0.6);
+    border: 1px solid rgba(0,229,255,0.3);
+    padding: 3px;
+    border-radius: 999px;
+}
+
+.xp-bar-track {
+    height: 14px;
+    border-radius: 999px;
+    background: rgba(0,229,255,0.08);
+    position: relative;
+}
+
+.xp-bar-fill {
+    position: absolute;
+    inset: 0;
+    width: 0%;
+    background: linear-gradient(90deg, rgba(0,229,255,0.6), rgba(120,255,200,1));
+    border-radius: 999px;
+    box-shadow: 0 0 14px rgba(0,255,255,0.9);
+    transition: width 0.25s ease-out;
+}
+
+.xp-labels {
+    font-size: 0.7rem;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+}
+
+/* Stats grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 6px 10px;
+    margin-top: 6px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 6px;
+    background: rgba(0,234,255,0.12);
+    border: 1px solid rgba(0,229,255,0.2);
+    border-radius: 8px;
+    font-size: 0.78rem;
+}
+.stat-row span:first-child {
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: 0.68rem;
+}
+
+/* ---------------------------------------------------------
+   QUEST LIST PANEL
+--------------------------------------------------------- */
+
+.quest-list {
+    max-height: 460px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.quest-card {
+    background: linear-gradient(135deg, rgba(10,15,35,0.93), rgba(3,6,17,0.96));
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid rgba(0,229,255,0.22);
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.quest-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(135deg, rgba(0,229,255,0.22), transparent 45%),
+        linear-gradient(45deg, rgba(160,120,255,0.2), transparent 55%);
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.quest-title {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.quest-desc {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.quest-status-pill {
+    padding: 2px 6px;
+    border-radius: 999px;
+    font-size: 0.63rem;
+    text-transform: uppercase;
+    border: 1px solid rgba(0,229,255,0.4);
+}
+.quest-status-pill.completed {
+    background: rgba(0,255,190,0.2);
+    border-color: rgba(0,255,190,0.6);
+}
+.quest-status-pill.failed {
+    background: rgba(255,90,90,0.18);
+    border-color: rgba(255,80,80,0.6);
+}
+
+/* Buttons */
+.btn, .btn-ghost {
+    cursor: pointer;
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    border-radius: 999px;
+    text-transform: uppercase;
+}
+.btn {
+    background: linear-gradient(to bottom, rgba(0,229,255,0.4), rgba(0,130,150,0.6));
+    border: 1px solid rgba(0,229,255,0.7);
+    color: #fff;
+}
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 14px rgba(0,255,255,0.9);
+}
+
+.btn-ghost {
+    background: transparent;
+    border: 1px solid rgba(0,229,255,0.3);
+    color: var(--text-muted);
+}
+.small {
+    padding: 4px 8px !important;
+}
+
+/* ---------------------------------------------------------
+   INVENTORY
+--------------------------------------------------------- */
+
+.inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.inventory-slot {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.inventory-slot.filled {
+    border-color: rgba(0,229,255,0.7);
+}
+.inventory-slot-icon {
+    font-size: 1.4rem;
+}
+
+.item-detail .item-card {
+    margin-top: 10px;
+    padding: 8px;
+    background: rgba(0,229,255,0.1);
+    border: 1px solid rgba(0,229,255,0.3);
+    border-radius: 12px;
+}
+
+/* ---------------------------------------------------------
+   ACHIEVEMENTS
+--------------------------------------------------------- */
+
+.achievement-card {
+    border: 1px solid rgba(0,229,255,0.2);
+    padding: 8px;
+    border-radius: 12px;
+    margin-bottom: 6px;
+    background: rgba(0,5,20,0.7);
+}
+
+/* ---------------------------------------------------------
+   MODALS
+--------------------------------------------------------- */
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+}
+.hidden {
+    display: none !important;
+}
+
+.modal {
+    background: linear-gradient(135deg, rgba(6,12,26,0.92), rgba(3,4,14,0.96));
+    padding: 16px;
+    border-radius: 18px;
+    width: min(420px, 90%);
+    border: 1px solid rgba(0,229,255,0.5);
+    box-shadow: 0 0 26px var(--purple-glow);
+    position: relative;
+}
+
+.modal-title {
+    letter-spacing: 0.22em;
+    font-size: 0.85rem;
+    color: var(--blue);
+}
+
+.modal-body {
+    margin-top: 12px;
+}
+
+.modal-footer {
+    margin-top: 18px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* ---------------------------------------------------------
+   END
+--------------------------------------------------------- */

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SYSTEM • Solo Leveling Interface</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body class="scanlines">
+
+    <!-- SYSTEM BACKGROUND -->
+    <div id="ambient-overlay"></div>
+
+    <!-- STATUS WINDOW -->
+    <section id="status-panel" class="panel floating">
+        <header class="panel-header">
+            <div>
+                <div class="panel-title">STATUS</div>
+                <div class="panel-subtitle">Player Information</div>
+            </div>
+            <button id="resetBtn" class="btn-ghost small">RESET</button>
+        </header>
+
+        <div class="status-body">
+            <div class="status-frame">
+                <div class="status-header-row">
+                    <div class="status-label">STATUS</div>
+                    <div id="rankPill" class="rank-pill">Rank E</div>
+                </div>
+
+                <div class="status-main-row">
+                    <div>
+                        <div id="playerLevelBig" class="level-big">1</div>
+                        <div class="level-label">LEVEL</div>
+                    </div>
+
+                    <div class="job-text">
+                        <div id="playerNameLabel">Trainee</div>
+                        <div id="jobMain" class="job-main">[trainee]</div>
+                        <div id="jobSub" class="job-sub">The One Who Wishes To Grow</div>
+                    </div>
+                </div>
+
+                <div class="xp-section">
+                    <div class="xp-bar-wrap">
+                        <div class="xp-bar-track">
+                            <div id="xpBarFill" class="xp-bar-fill"></div>
+                        </div>
+                    </div>
+                    <div class="xp-labels">
+                        <span>XP <strong id="xpValue">0</strong></span>
+                        <span>Next Lv <strong id="xpNextLabel">100</strong></span>
+                    </div>
+                </div>
+
+                <div id="statsGrid" class="stats-grid"></div>
+            </div>
+
+            <div class="footer-note">
+                Complete quests with video proof.  
+                Daily quests reset at 00:00.  
+                Missing quests triggers SYSTEM WARNINGS on next login.
+            </div>
+        </div>
+    </section>
+
+    <!-- QUEST LOG -->
+    <section id="quest-panel" class="panel">
+        <header class="panel-header">
+            <div>
+                <div class="panel-title">QUEST LOG</div>
+                <div class="panel-subtitle">Daily, Mental, Physical, Dungeon</div>
+            </div>
+            <div class="quests-header-actions">
+                <div id="questSummaryChip" class="chip">0 / 0 completed</div>
+                <button id="addQuestBtn" class="btn small">+ NEW QUEST</button>
+            </div>
+        </header>
+
+        <div id="questList" class="quest-list"></div>
+    </section>
+
+    <!-- INVENTORY & ACHIEVEMENTS -->
+    <section id="meta-panel" class="panel panel-wide">
+        <header class="panel-header">
+            <div>
+                <div class="panel-title">INVENTORY & RECORDS</div>
+                <div class="panel-subtitle">Items • Drops • Achievements</div>
+            </div>
+        </header>
+
+        <div class="meta-grid">
+            <div class="inventory-section">
+                <div class="meta-section-title">Inventory</div>
+                <div id="inventoryGrid" class="inventory-grid"></div>
+                <div id="itemDetail" class="item-detail"></div>
+            </div>
+
+            <div class="achievement-section">
+                <div class="meta-section-title">Achievements</div>
+                <div id="achievementList" class="achievement-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODALS -->
+    <div id="modal-container">
+        <!-- Add Quest Modal -->
+        <div id="addQuestModal" class="modal-backdrop hidden">
+            <div class="modal">
+                <header class="modal-header">
+                    <div class="modal-title">CREATE QUEST</div>
+                    <button id="closeAddQuest" class="btn-ghost small">CLOSE</button>
+                </header>
+
+                <div class="modal-body">
+                    <form id="addQuestForm">
+                        <label class="field-label">Title</label>
+                        <input id="questTitleInput" required>
+
+                        <label class="field-label">Description</label>
+                        <textarea id="questDescInput" required></textarea>
+
+                        <label class="field-label">Difficulty (1–10)</label>
+                        <input id="questDiffInput" type="number" min="1" max="10" value="5">
+
+                        <label class="field-label">Target Stats</label>
+                        <input id="questStatsInput" placeholder="strength, intellect, charisma">
+
+                        <label class="field-label">Base XP</label>
+                        <input id="questBaseXpInput" type="number" min="10" value="80">
+
+                        <label class="field-label">Tags</label>
+                        <input id="questTagsInput" placeholder="daily, mental, dungeon">
+                    </form>
+                </div>
+
+                <footer class="modal-footer">
+                    <button id="submitAddQuest" class="btn">Create</button>
+                </footer>
+            </div>
+        </div>
+
+        <!-- System Message Modal -->
+        <div id="systemModal" class="modal-backdrop hidden">
+            <div class="modal">
+                <header class="modal-header">
+                    <div class="modal-title">SYSTEM MESSAGE</div>
+                    <button id="closeSystemModal" class="btn-ghost small">CLOSE</button>
+                </header>
+
+                <div id="systemMessageBody" class="modal-body"></div>
+
+                <footer class="modal-footer">
+                    <button id="systemOkBtn" class="btn">OK</button>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="system.js"></script>
+    <script src="quests.js"></script>
+    <script src="inventory.js"></script>
+    <script src="achievements.js"></script>
+    <script src="minigames.js"></script>
+    <script src="notifications.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
